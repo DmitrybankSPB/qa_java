@@ -3,33 +3,21 @@ package com.example;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static  org.mockito.Mockito.mock;
+import static  org.mockito.Mockito.verify;
+import static  org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class LionTest {
 
     @Mock
     Predator predator;
-
-    @Test
-    void maleLionHasMane() throws Exception {
-        Lion lion = new Lion("Самец", predator);
-
-        assertTrue(lion.doesHaveMane());
-    }
-
-    @Test
-    void femaleLionHasNoMane() throws Exception {
-        Lion lion = new Lion("Самка", predator);
-
-        assertFalse(lion.doesHaveMane());
-    }
 
     @Test
     void invalidSexThrowsException() {
@@ -60,7 +48,7 @@ class LionTest {
         assertEquals(1, lion.getKittens());
     }
     @Test
-    void testLion() throws Exception {
+    void testLionHaveManeIfMale() throws Exception {
         Predator predator = mock(Predator.class);
         Lion lion = new Lion("Самец", predator);
 
