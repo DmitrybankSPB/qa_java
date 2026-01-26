@@ -15,14 +15,14 @@ class LionParamTest {
             "Самка, false"
     })
     void testLionMane(String sex, boolean expected) throws Exception {
-        Predator predator = mock(Predator.class);
-        Lion lion = new Lion(sex, predator);
+        Feline feline = mock(Feline.class);
+        Lion lion = new Lion(sex, feline);
         assertEquals(expected, lion.doesHaveMane());
     }
 
     @Test
     void testInvalidSexThrowsException() {
-        Predator predator = mock(Predator.class);
-        assertThrows(Exception.class, () -> new Lion("Кот", predator));
+        Feline feline = mock(Feline.class);
+        assertThrows(Exception.class, () -> new Lion("Кот", feline));
     }
 }

@@ -17,13 +17,13 @@ import static  org.mockito.Mockito.when;
 class LionTest {
 
     @Mock
-    Predator predator;
+    Feline feline;
 
     @Test
     void invalidSexThrowsException() {
         Exception exception = assertThrows(
                 Exception.class,
-                () -> new Lion("Другое", predator)
+                () -> new Lion("Другое", feline)
         );
 
         assertTrue(exception.getMessage().contains("Используйте допустимые значения"));
@@ -31,28 +31,21 @@ class LionTest {
 
     @Test
     void getFoodCallsPredator() throws Exception {
-        when(predator.eatMeat()).thenReturn(List.of("Животные"));
+        when(feline.eatMeat()).thenReturn(List.of("Животные"));
 
-        Lion lion = new Lion("Самец", predator);
+        Lion lion = new Lion("Самец", feline);
         List<String> food = lion.getFood();
 
         assertEquals(List.of("Животные"), food);
-        verify(predator).eatMeat();
+        verify(feline).eatMeat();
     }
 
 
     @Test
     void getKittensReturnsOne() throws Exception {
-        Predator predator = mock(Predator.class);
-        Lion lion = new Lion("Самец", predator);
+        Feline feline = mock(Feline.class);
+        Lion lion = new Lion("Самец", feline);
         assertEquals(1, lion.getKittens());
-    }
-    @Test
-    void testLionHaveManeIfMale() throws Exception {
-        Predator predator = mock(Predator.class);
-        Lion lion = new Lion("Самец", predator);
-
-        assertTrue(lion.doesHaveMane());
     }
 
 }
